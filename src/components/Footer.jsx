@@ -13,7 +13,7 @@ export default function Footer() {
           <span>
             <a href="https://t.me/val_vect">Telegram</a> ·{" "}
             <a href="https://vk.com/val_now">ВКонтакте</a> ·{" "}
-            <a href="https://t.me/val_vect">Portfolio</a>
+            <a href="https://t.me/Turnkey_websites">Portfolio</a>
           </span>
         </div>
         <div className="r mono">

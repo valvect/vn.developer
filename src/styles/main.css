@@ -134,26 +134,65 @@ section {
 .mq {
   border-block: 1px solid var(--line);
   overflow: hidden;
-  padding: 26px 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.5) 18%,
+    rgba(0, 0, 0, 0.5) 82%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.5) 18%,
+    rgba(0, 0, 0, 0.5) 82%,
+    transparent 100%
+  );
+}
+.mq-line {
+  display: flex;
   white-space: nowrap;
+  animation: mq-fwd 32s linear infinite;
+  opacity: 0.85;
+  padding: 7px 0;
 }
-.mq div {
-  display: inline-block;
-  animation: mq 38s linear infinite;
-  font-size: clamp(28px, 4.5vw, 64px);
-  letter-spacing: -0.03em;
+.mq-line.reverse {
+  animation: mq-rev 36s linear infinite;
+  opacity: 0.6;
 }
-.mq span {
-  margin: 0 0.6em;
+.mq-line span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  margin-right: 0.9em;
+  font-size: clamp(10px, 1.1vw, 15px);
+  font-weight: 500;
+  letter-spacing: 0.08em;
   color: var(--mut);
 }
-.mq i {
+.mq-line i {
   color: var(--acc);
   font-style: normal;
+  opacity: 0.7;
 }
-@keyframes mq {
+@keyframes mq-fwd {
+  from {
+    transform: translateX(0);
+  }
   to {
     transform: translateX(-50%);
+  }
+}
+@keyframes mq-rev {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
   }
 }
 /* statement */

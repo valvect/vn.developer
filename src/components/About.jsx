@@ -14,7 +14,8 @@ export default function About() {
         </div>
         <div className="rv">
           <h2 style={{ fontSize: "clamp(32px,4.4vw,64px)", marginBottom: 32 }}>
-            Один специалист на всех этапах: <em>от дизайна до готового продукта.</em>
+            Один специалист на всех этапах:{" "}
+            <em>от дизайна до готового продукта.</em>
           </h2>
           <p style={{ color: "#c9c6c0", maxWidth: 640, marginBottom: 18 }}>
             Занимаюсь web-разработкой и создаю сайты под ключ — от этапа дизайна

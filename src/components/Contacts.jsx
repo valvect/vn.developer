@@ -1,8 +1,13 @@
 import { useState } from "react";
-import { supabase } from "../supabase";
 
 export default function Contacts() {
-  const [f, setF] = useState({ name: "", contact: "", task: "", ok: false });
+  const [f, setF] = useState({
+    name: "",
+    contact: "",
+    task: "",
+    ok: false,
+    website: "",
+  });
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
@@ -13,25 +18,30 @@ export default function Contacts() {
   const submit = async (e) => {
     e.preventDefault();
     if (!ready || sending) return;
-    setSending(true);
-    setError("");
-
-    const { error } = await supabase.from("leads").insert({
-      name: f.name.trim(),
-      contact: f.contact.trim(),
-      task: f.task.trim(),
-      consent: f.ok,
-    });
-
-    setSending(false);
-    if (error) {
-      console.error(error);
-      setError(
-        "Не удалось отправить. Попробуйте ещё раз или напишите в Telegram."
-      );
+    if (f.website) {
+      setSent(true);
       return;
     }
-    setSent(true);
+    setSending(true);
+    setError("");
+    try {
+      const { supabase } = await import("../supabase");
+      const { error } = await supabase.from("leads").insert({
+        name: f.name.trim(),
+        contact: f.contact.trim(),
+        task: f.task.trim(),
+        consent: f.ok,
+      });
+      if (error) throw error;
+      setSent(true);
+    } catch (err) {
+      console.error(err);
+      setError(
+        "Не удалось отправить. Попробуйте ещё раз или напишите в Telegram.",
+      );
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -45,7 +55,20 @@ export default function Contacts() {
           <br />
           <em>Превратим её</em> в работающий продукт
         </h2>
-        <form className="form" style={{ marginTop: 56 }} onSubmit={submit}>
+        <form
+          className="form"
+          style={{ marginTop: 56, position: "relative" }}
+          onSubmit={submit}
+        >
+          <input
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            style={{ position: "absolute", left: "-9999px" }}
+            value={f.website}
+            onChange={set("website")}
+          />
           <input
             placeholder="Ваше имя"
             required

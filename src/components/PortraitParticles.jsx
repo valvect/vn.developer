@@ -92,7 +92,7 @@ export default function PortraitParticles({ onLayout }) {
       for (let i = 0; i < data.length; i += 4) {
         const l =
           (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) / 255;
-        const v = 255 * Math.min(1, 0.05 + 0.7 * Math.pow(l, 0.65));
+        const v = 255 * Math.min(1, 0.04 + 0.6 * Math.pow(l, 0.99));
         pd.data[i] = pd.data[i + 1] = pd.data[i + 2] = v;
         pd.data[i + 3] = data[i + 3];
       }
